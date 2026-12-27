@@ -302,9 +302,10 @@ button.core[aria-pressed=true]{box-shadow:0 0 30px var(--amber)}
 /* phones: stack the contact picture above the text */
 @media (max-width:600px){.contact{flex-direction:column;text-align:center;gap:16px}.contact>img{width:150px}.contact .throws{justify-content:center}}
 
-/* back to top: phones and tablets only */
-#up{display:none}
-@media (max-width:860px){#up:not([hidden]){display:block;position:fixed;left:10px;bottom:14px;z-index:25;background:var(--amber);color:var(--deep);font:800 .82rem var(--body);padding:8px 13px;border-radius:99px;box-shadow:0 8px 24px #0007;max-width:55vw}}
+/* back to top, bottom left on every screen */
+#up{position:fixed;left:10px;bottom:14px;z-index:25;background:var(--amber);color:var(--deep);font:800 .82rem var(--body);padding:8px 13px;border-radius:99px;box-shadow:0 8px 24px #0007;max-width:55vw}
+#up[hidden]{display:none}
+@media (min-width:861px){#up{left:16px;bottom:16px;font-size:.95rem;padding:11px 18px;transition:transform .35s var(--spring)}#up:hover{transform:translateY(-4px) rotate(-4deg)}}
 
 /* phones: everything compact */
 @media (max-width:560px){
@@ -355,4 +356,10 @@ button.core[aria-pressed=true]{box-shadow:0 0 30px var(--amber)}
  .contact p{font-size:.82rem;margin-top:6px}.throws{gap:6px;margin-top:9px}
  .contact .btn{min-height:32px;font-size:.8rem;padding:3px 10px}
  footer{padding:24px 14px 80px;gap:16px}.ropdi{width:130px}.copy{font-size:.75rem}
+}
+
+/* phones: these four sit beside their heading only, never over the text under it */
+@media (max-width:700px){
+ :is(#moons,#colouring,#story,#faqs)>.side{top:10px;right:10px;width:46px;height:46px;max-width:46px;max-height:46px;object-fit:contain;animation:none}
+ :is(#moons,#colouring,#story,#faqs)>h2{padding-right:52px;min-height:30px}
 }
