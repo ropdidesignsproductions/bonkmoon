@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bonkmoon: tiny moons, zero common sense</title>
+<meta name="description" content="Official Bonkmoon site. Wordless 3D slapstick on tiny candy moons: episodes, characters, moons and free wallpapers.">
+<meta name="theme-color" content="#2b1d6b">
+<link rel="icon" href="assets/img/icon.png">
+<meta property="og:title" content="Bonkmoon">
+<meta property="og:description" content="5 chaotic aliens. 1 baby. 1 tiny moon. Zero common sense.">
+<meta property="og:image" content="https://ropdidesignsproductions.github.io/bonkmoon/assets/img/share.jpg">
+<meta property="og:url" content="https://ropdidesignsproductions.github.io/bonkmoon/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="yt" viewBox="0 0 24 24"><path fill="currentColor" d="M22.5 7.2a3 3 0 0 0-2.1-2.1C18.6 4.6 12 4.6 12 4.6s-6.6 0-8.4.5a3 3 0 0 0-2.1 2.1C1 9 1 12 1 12s0 3 .5 4.8a3 3 0 0 0 2.1 2.1c1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15 23 12 23 12s0-3-.5-4.8zM9.8 15.3V8.7L15.5 12z"/></symbol>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/img/moon-face.png" alt="" width="36" height="36">Bonkmoon</a>
+  <nav class="quick" aria-label="Main"><a href="#episodes">Episodes</a><a href="#wallpapers">Wallpapers</a><a href="#colouring">Colouring</a></nav>
+  <div class="social">
+    <a class="ig" data-social="instagram" aria-label="Bonkmoon on Instagram"><svg><use href="#ig"/></svg></a>
+    <a class="yt" data-social="youtube" aria-label="Bonkmoon on YouTube"><svg><use href="#yt"/></svg></a>
+  </div>
+  <button class="moonbtn" id="menubtn" aria-haspopup="dialog" aria-label="Open the moon menu"><span aria-hidden="true"></span>Menu</button>
+</header>
+
+<dialog id="menu" aria-label="Moon menu">
+  <button class="close" id="menuclose" aria-label="Close menu">✕</button>
+  <nav class="tiles">
+    <a href="#episodes" style="--c:#2fe0c8"><img src="assets/img/char-murkle.webp" alt="" loading="lazy">Episodes</a>
+    <a href="#crew" style="--c:#ff8a7a"><img src="assets/img/char-nubbi.webp" alt="" loading="lazy">The crew</a>
+    <a href="#moons" style="--c:#ffb45c"><img class="orb" src="assets/img/moon-bibbo.webp" alt="" loading="lazy">Moons</a>
+    <a href="#quiz" style="--c:#3fd0c9"><img src="assets/img/char-knotty.webp" alt="" loading="lazy">Quiz</a>
+    <a href="#wallpapers" style="--c:#ff7ac8"><img src="assets/img/char-zibbi.webp" alt="" loading="lazy">Wallpapers</a>
+    <a href="#colouring" style="--c:#fff3df"><img src="assets/img/col-nubbi.webp" alt="" loading="lazy">Colouring</a>
+    <a href="#stickers" style="--c:#f0b86c"><img src="assets/img/st-yank-3.webp" alt="" loading="lazy">Stickers</a>
+    <a href="#story" style="--c:#2fe0c8"><img src="assets/img/char-slugs.webp" alt="" loading="lazy">Our story</a>
+    <a href="#faqs" style="--c:#a98be0"><img src="assets/img/char-yank.webp" alt="" loading="lazy">FAQs</a>
+    <a href="#contact" style="--c:#ffc9a3"><img src="assets/img/char-bibbo.webp" alt="" loading="lazy">Contact</a>
+  </nav>
+</dialog>
+
+<dialog id="sheet" aria-label="Download confirmation">
+  <h3></h3>
+  <img alt="">
+  <div class="row"></div>
+</dialog>
+
+<main id="top">
+  <section class="hero">
+    <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1><img src="assets/img/title.webp" alt="Bonkmoon" width="1100" height="317" fetchpriority="high"></h1>
+    <p class="tag">5 chaotic aliens. 1 baby. 1 tiny moon. Zero common sense.</p>
+    <div class="stage">
+      <img class="peek left" src="assets/img/char-nubbi.webp" alt="">
+      <button id="moon" aria-label="Bonk the moon">
+        <svg viewBox="152 125 690 690" aria-hidden="true">
+          <image href="assets/img/moon-logo.webp" x="152" y="125" width="690" height="690"/>
+          <g id="face"><g class="eyes"><g fill="#2b1d6b"><ellipse cx="374" cy="603" rx="36" ry="40"/><ellipse cx="514" cy="603" rx="36" ry="40"/></g><g fill="#fff"><circle cx="382" cy="591" r="13"/><circle cx="522" cy="591" r="13"/></g></g><path id="mouth" d="M386 671q58 50 116 0" fill="none" stroke="#2b1d6b" stroke-width="23" stroke-linecap="round"/></g>
+        </svg>
+      </button>
+      <img class="peek right" src="assets/img/char-murkle.webp" alt="">
+      <p id="quote" role="status">Go on. Bonk it.</p>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="#episodes">Watch episodes</a>
+      <a class="btn" href="#wallpapers">Download free wallpapers</a>
+    </div>
+    <svg class="horizon" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <circle cx="600" cy="1230" r="1200" fill="#5b4794"/>
+      <g fill="#4a3781"><ellipse cx="185" cy="105" rx="56" ry="15"/><ellipse cx="420" cy="68" rx="25" ry="7"/><ellipse cx="690" cy="102" rx="80" ry="22"/><ellipse cx="930" cy="80" rx="38" ry="11"/><ellipse cx="1050" cy="132" rx="52" ry="14"/><ellipse cx="500" cy="145" rx="34" ry="9"/></g>
+      <g fill="#69549f"><ellipse cx="185" cy="109" rx="44" ry="10"/><ellipse cx="690" cy="108" rx="64" ry="15"/><ellipse cx="930" cy="83" rx="29" ry="7"/><ellipse cx="1050" cy="136" rx="40" ry="9"/></g>
+    </svg>
+  </section>
+
+  <section id="episodes">
+    <div class="alien-sky" aria-hidden="true">
+      <svg class="p1" viewBox="0 0 200 200"><path fill="#ff9ac8" fill-rule="evenodd" d="M100 20a80 80 0 1 0 .1 0zm0 55a25 25 0 1 1-.1 0z"/><g stroke="#fff3df" stroke-width="7" stroke-linecap="round"><path d="M58 58l10 8M140 52l-8 11M160 112l-13-2M62 146l9-10M120 162l3-12M42 102l12 3"/></g><ellipse cx="100" cy="104" rx="98" ry="24" fill="none" stroke="#2fe0c8" stroke-width="5" transform="rotate(-18 100 104)"/></svg>
+      <svg class="p2" viewBox="0 0 200 200"><ellipse cx="100" cy="100" rx="96" ry="26" fill="none" stroke="#ffb45c" stroke-width="5" transform="rotate(35 100 100)"/><circle cx="100" cy="100" r="54" fill="#2fb8b0"/><path d="M76 98q24 22 48 0" fill="none" stroke="#211757" stroke-width="6" stroke-linecap="round"/><path d="M82 112l-6 9M100 118v11M118 112l6 9" stroke="#211757" stroke-width="4"/><ellipse cx="100" cy="100" rx="96" ry="26" fill="none" stroke="#ff7ac8" stroke-width="5" transform="rotate(-35 100 100)"/></svg>
+      <svg class="p3" viewBox="0 0 200 200"><rect x="48" y="48" width="104" height="104" rx="30" fill="#a98be0" transform="rotate(16 100 100)"/><g fill="#6d52b8"><circle cx="80" cy="82" r="14"/><circle cx="126" cy="122" r="19"/><circle cx="128" cy="74" r="7"/></g><circle cx="180" cy="44" r="12" fill="#ffe27a"/><circle cx="26" cy="166" r="7" fill="#fff3df"/></svg>
+      <svg class="p4" viewBox="0 0 200 200"><path d="M30 104a70 66 0 0 1 140 0q-70 34-140 0z" fill="#ff8a7a"/><g fill="#fff3df"><circle cx="70" cy="76" r="12"/><circle cx="118" cy="62" r="8"/><circle cx="140" cy="94" r="10"/></g><path d="M72 118q-8 34-26 52M100 122q6 30-4 60M128 118q10 30 30 46" fill="none" stroke="#2fe0c8" stroke-width="10" stroke-linecap="round"/></svg>
+    </div>
+    <h2>Episodes</h2>
+    <p>New ones Tuesday, Thursday and Saturday. Watch to the very end for the slugs.</p>
+    <div class="eps" id="eps"></div>
+  </section>
+
+  <section id="crew">
+    <img class="side r" src="assets/img/char-slugs.webp" alt="" loading="lazy">
+    <h2>The crew</h2>
+    <p>Tap a card to flip it and read the secrets.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="moons">
+    <img class="side l" src="assets/img/char-zibbi.webp" alt="" loading="lazy">
+    <h2>Orbit explorer</h2>
+    <p>Five home moons, one holiday moon and one very clingy one. Pick one to check its gravity and how likely you are to get bonked.</p>
+    <div class="orbit-wrap">
+      <div class="orbit" id="orbit"><img class="core" src="assets/img/icon.png" alt="" loading="lazy"></div>
+      <article class="moon-info" id="mooninfo" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Which Bonkmoon character are you today?</h2>
+    <div class="quiz" id="quizbox" aria-live="polite"></div>
+  </section>
+
+  <section id="wallpapers">
+    <img class="side r" src="assets/img/char-knotty.webp" alt="" loading="lazy">
+    <h2>Free wallpapers</h2>
+    <p>Still or moving, for your phone and your desktop.</p>
+    <div class="tabs" role="group" aria-label="Device">
+      <button data-device="windows" aria-pressed="true">Windows</button>
+      <button data-device="mac" aria-pressed="false">Mac</button>
+      <button data-device="mobile" aria-pressed="false">Mobile</button>
+    </div>
+    <p class="tip" id="tip">Live wallpaper on Windows: install the free Lively Wallpaper app, then drag the MP4 onto it.<br>On a Mac: add the MP4 to any video wallpaper app from the App Store and turn looping on.<br>On an iPhone (Mobile tab): save the MP4 to Photos, turn it into a Live Photo with a free app such as intoLive, then set that as your Lock Screen. On Android, pick the MP4 in any video wallpaper app.</p>
+    <div class="walls" id="walls"></div>
+  </section>
+
+  <section id="colouring">
+    <img class="side l" src="assets/img/char-nubbi.webp" alt="" loading="lazy">
+    <h2>Colouring book</h2>
+    <p>Print at A4, grab your crayons, make a moon mess. Point at a page to enlarge it, click or tap to download it.</p>
+    <div class="throws"><a class="btn solid" href="assets/colouring/bonkmoon-colouring-book.pdf" download>Download the whole book (PDF)</a></div>
+    <div class="pages" id="pagegrid"></div>
+  </section>
+
+  <section id="stickers">
+    <h2>Stickers and GIFs</h2>
+    <p>For your chats. Tap one to download it, or grab the whole pile.</p>
+    <div class="throws">
+      <a class="btn solid" href="assets/stickers/bonkmoon-stickers.zip" download>All stickers (ZIP)</a>
+      <a class="btn" href="assets/stickers/bonkmoon-gifs.zip" download>All GIFs (ZIP)</a>
+    </div>
+    <div class="stickers" id="stickergrid"></div>
+  </section>
+
+  <section id="story">
+    <img class="side r" src="assets/img/char-yank.webp" alt="" loading="lazy">
+    <h2>Our story, mostly true</h2>
+    <p>Why is it called Bonkmoon? Ask the three slugs. They saw every landing.</p>
+    <div class="story">
+      <article><img src="assets/img/moon-bonkmoon.webp" alt="" loading="lazy"><h3>1. A very lonely moon</h3><p>A tiny moon floated on its own with nobody to annoy it. Only three slugs lived there, and slugs do not chat. So one night the moon wished for company. It wished so hard that it took a bite out of itself.</p></article>
+      <article><img src="assets/img/char-bibbo.webp" alt="" loading="lazy"><h3>2. One very bad day</h3><p>Far away, on five home moons, it all went wrong at once. Nubbi wrapped a gift that exploded. Knotty read his map upside down and walked off the edge, Yank slapping him all the way. Zibbi sneezed on a jam geyser. Murkle sighed so hard his cloud carried him off. Bibbo shook his rattle.</p></article>
+      <article><img src="assets/img/char-nubbi.webp" alt="" loading="lazy"><h3>3. BONK. BONK. BONK.</h3><p>The wish pulled them all in. They crashed onto the little moon one by one, and every landing went BONK. That is the name. The last one left a bump, so the moon got a plaster. It was delighted and has not let go since.</p></article>
+      <article><img src="assets/img/char-zibbi.webp" alt="" loading="lazy"><h3>4. The moon hiccups</h3><p>All that excitement gave Bonkmoon hiccups. HIC! Two or three of them, plus the slugs, fly off to a home moon and cause trouble there. Then Bonkmoon misses them and pulls them back. So every adventure can happen anywhere, but home is always Bonkmoon.</p></article>
+    </div>
+    <p class="madeby">The chaos is put together by Ropdi Designs &amp; Productions, who keep the cameras rolling and the slugs (mostly) unsquashed.</p>
+  </section>
+
+  <section id="faqs">
+    <img class="side r" src="assets/img/char-murkle.webp" alt="" loading="lazy">
+    <h2>Frequently asked bonks</h2>
+    <div class="faqs">
+      <details><summary>What does "getting bonked" actually mean?</summary><p>A bonk is a small, silly, harmless whack from the universe: a flying rattle, a surprise slug, a gift three sizes too big. It makes a noise like "bonk", your dignity wobbles, and then everybody laughs, including you. Bad Monday? You got bonked. Coffee on your shirt? Bonked. The cure is one giggle and a snack.</p></details>
+      <details><summary>Why does nobody talk?</summary><p>A squeak, a slap and a very long sigh work in every language.</p></details>
+      <details><summary>When is the next bonk?</summary><p>New episodes land Tuesday, Thursday and Saturday at 11:11 UK time, on YouTube and Instagram.</p></details>
+      <details><summary>Is this made with AI?</summary><p>Yes. The art and videos are made with AI tools, then picked, directed and put together by Ropdi Designs &amp; Productions.</p></details>
+      <details><summary>Is anyone actually hurt?</summary><p>Never. They squash, they stretch, they pop back. The slugs would like it noted that they are tired, though.</p></details>
+      <details><summary>Is Bibbo really an alien?</summary><p>He is a perfectly ordinary human baby. On a moon full of monsters, that makes him the strange one.</p></details>
+      <details><summary>Are the wallpapers really free?</summary><p>Yes, for your own screens. Please do not sell them or put them on merchandise.</p></details>
+      <details><summary>How do I get stickers onto my iPhone? (No slugs harmed)</summary><ol>
+        <li>Tap a sticker here, then open the download in Files and choose Share, Save Image.</li>
+        <li>In Photos, press and hold the character until it glows, then tap Add Sticker.</li>
+        <li>In Messages, tap the plus, then Stickers, and bonk your friends.</li>
+        <li>WhatsApp: open the sticker tray, tap Create and pick the image.</li></ol></details>
+      <details><summary>Android people, what about us?</summary><ol>
+        <li>Tap a sticker here. It lands in your Downloads.</li>
+        <li>In WhatsApp, open a chat, tap the emoji button, then the sticker tab.</li>
+        <li>Tap Create (or the plus), choose your Bonkmoon picture, press send.</li>
+        <li>Menu names move around between versions, a bit like Knotty's map.</li></ol></details>
+      <details><summary>And the wobbly GIFs?</summary><p>Tap a sticker that wobbles and choose the GIF. iPhone: open it in Files, Share, Save Image, then send it from Photos like any picture. Android: in your chat tap attach, Gallery or Files, and pick the GIF from Downloads. Send, then wait for the screaming.</p></details>
+      <details><summary>Why is my live wallpaper not moving?</summary><p>An MP4 needs a video wallpaper app to loop on your desktop. On Windows, Lively Wallpaper is free. On a Mac, use a video wallpaper app from the App Store.</p></details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <img src="assets/img/char-zibbi.webp" alt="" loading="lazy">
+      <div>
+        <h2>Throw a message at the moon</h2>
+        <p>Fan art, ideas, work enquiries or a complaint from a slug. Pick your throw:</p>
+        <div class="throws">
+          <a class="btn solid" href="mailto:ropdidesignsproductions@gmail.com?subject=Hello%20Bonkmoon">Just say hi</a>
+          <a class="btn" href="mailto:ropdidesignsproductions@gmail.com?subject=Bonkmoon%20fan%20art">Show fan art</a>
+          <a class="btn" href="mailto:ropdidesignsproductions@gmail.com?subject=Working%20with%20Bonkmoon">Work with us</a>
+        </div>
+        <p class="mail">ropdidesignsproductions@gmail.com <button id="copy">Copy</button></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="social big">
+    <a class="ig" data-social="instagram"><svg><use href="#ig"/></svg>@bonkmoon.official</a>
+    <a class="yt" data-social="youtube"><svg><use href="#yt"/></svg>@Bonkmoon</a>
+  </div>
+  <nav class="cols" aria-label="Footer">
+    <div><h3>Watch</h3><a href="#episodes">Episodes</a><a data-social="youtube">YouTube</a><a data-social="instagram">Instagram</a></div>
+    <div><h3>Explore</h3><a href="#crew">The crew</a><a href="#moons">Moons</a><a href="#quiz">Quiz</a><a href="#wallpapers">Wallpapers</a><a href="#colouring">Colouring</a><a href="#stickers">Stickers</a></div>
+    <div><h3>Say hi</h3><a href="#story">Our story</a><a href="#faqs">FAQs</a><a href="#contact">Contact</a></div>
+    <div><h3>Small print</h3><a href="legal.html#privacy">Privacy</a><a href="legal.html#terms">Terms of use</a></div>
+  </nav>
+  <img class="ropdi" src="assets/img/ropdi.webp" alt="Ropdi Designs &amp; Productions" width="180" height="180" loading="lazy">
+  <p class="copy">© 2026 Ropdi Designs &amp; Productions. Bonkmoon and its characters. All rights reserved. Bonkmoon art and videos are made with AI tools.</p>
+</footer>
+
+<div class="pill social" aria-label="Follow Bonkmoon">
+  <span>Follow</span>
+  <a class="ig" data-social="instagram" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
+  <a class="yt" data-social="youtube" aria-label="YouTube"><svg><use href="#yt"/></svg></a>
+</div>
+
+<dialog id="theater" aria-labelledby="t-title">
+  <button class="close" id="t-close" aria-label="Close player">✕</button>
+  <video id="t-video" controls playsinline preload="none"></video>
+  <div class="t-side">
+    <h3 id="t-title"></h3>
+    <p id="t-text"></p>
+    <button class="btn solid" id="t-next">Next episode</button>
+    <a class="btn" id="t-yt" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+    <a class="btn" data-social="instagram">Follow on Instagram</a>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
