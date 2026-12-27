@@ -363,3 +363,15 @@ button.core[aria-pressed=true]{box-shadow:0 0 30px var(--amber)}
  :is(#moons,#colouring,#story,#faqs)>.side{top:10px;right:10px;width:46px;height:46px;max-width:46px;max-height:46px;object-fit:contain;animation:none}
  :is(#moons,#colouring,#story,#faqs)>h2{padding-right:52px;min-height:30px}
 }
+
+/* sticker categories */
+.cats{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.cats button{padding:8px 16px;border-radius:99px;background:var(--plum);font-weight:800}
+.cats button[aria-pressed=true]{background:var(--teal);color:var(--deep)}
+.st[hidden]{display:none}
+@media (max-width:560px){.cats{gap:6px;margin-top:10px}.cats button{padding:6px 11px;font-size:.8rem}}
+
+/* Yank sways, winds up, slaps, and looks pleased about it */
+#story>.side{animation:yankslap 4s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes yankslap{0%,100%{transform:rotate(0)}12%{transform:rotate(7deg)}24%{transform:rotate(-6deg)}40%{transform:rotate(-26deg) skewX(10deg)}
+  48%{transform:rotate(30deg) skewX(-18deg) scale(1.14,.92)}58%{transform:rotate(-9deg) scale(.97,1.05)}68%{transform:rotate(5deg)}78%{transform:translateY(-10px) scale(1.04)}88%{transform:translateY(0) scale(1.03,.96)}}

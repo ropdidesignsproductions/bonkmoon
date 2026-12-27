@@ -101,10 +101,11 @@ function showMoon(m, btn) {
     <p>${m.line || `Home of ${m.home}.`} Landmark: ${m.landmark}.</p><p>Gravity: ${m.gravity}</p>
     <p>Bonk hazard <span class="hazard" role="img" aria-label="${m.hazard} of 5">${"●".repeat(m.hazard)}${"○".repeat(5 - m.hazard)}</span></p></div>`;
 }
-D.moons.forEach((m, i) => {
+const ORBIT = D.moons.filter(m => m.id !== "slugs"); // the slugs live on Bonkmoon, the centre of the circle
+ORBIT.forEach((m, i) => {
   const b = el("button", "planet", `<img src="assets/img/moon-${m.id}.webp" alt="" loading="lazy">`);
   b.setAttribute("aria-label", m.name);
-  b.style.cssText = `--a:${i * 360 / D.moons.length}deg;--c:${m.color}`;
+  b.style.cssText = `--a:${i * 360 / ORBIT.length}deg;--c:${m.color}`;
   b.onclick = () => showMoon(m, b);
   $("#orbit").append(b);
   if (!i) showMoon(m, b);
@@ -239,8 +240,24 @@ D.stickers.forEach(s => {
     e.preventDefault();
     ask(`Download "${s.word}"?`, `assets/img/st-${s.id}.webp`, [["Yes, the sticker", png], ...(s.gif ? [["Yes, the wobbly GIF", `assets/stickers/${s.id}.gif`]] : [])]);
   };
+  item.dataset.cat = s.id.replace(/-\d+$/, "");
   $("#stickergrid").append(item);
 });
+
+/* sticker categories */
+const CATS = { bonk: "The Bonk-tionary", nubbi: "Nubbi's Big Feelings", knotty: "Knotty Knows Best (Nope)", yank: "Yank's Slap Desk",
+  zibbi: "Zibbi's Buzz Kit", murkle: "Murkle's Do Not Disturb", slugs: "The Slug Committee", bibbo: "Bibbo's Baby Riot" };
+function showCat(cat) {
+  $$("#stickercats button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === cat));
+  $$("#stickergrid .st").forEach(f => f.hidden = f.dataset.cat !== cat);
+}
+Object.entries(CATS).forEach(([cat, label]) => {
+  const b = el("button", "", label);
+  b.dataset.cat = cat;
+  b.onclick = () => showCat(cat);
+  $("#stickercats").append(b);
+});
+showCat("bonk");
 
 /* colouring book: hover enlarges with a mouse, a click or tap asks before downloading */
 D.colouring.forEach(k => {
