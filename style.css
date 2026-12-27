@@ -301,3 +301,58 @@ button.core[aria-pressed=true]{box-shadow:0 0 30px var(--amber)}
 
 /* phones: stack the contact picture above the text */
 @media (max-width:600px){.contact{flex-direction:column;text-align:center;gap:16px}.contact>img{width:150px}.contact .throws{justify-content:center}}
+
+/* back to top: phones and tablets only */
+#up{display:none}
+@media (max-width:860px){#up:not([hidden]){display:block;position:fixed;left:10px;bottom:14px;z-index:25;background:var(--amber);color:var(--deep);font:800 .82rem var(--body);padding:8px 13px;border-radius:99px;box-shadow:0 8px 24px #0007;max-width:55vw}}
+
+/* phones: everything compact */
+@media (max-width:560px){
+ html{font-size:14px;scroll-padding-top:60px}
+ section{padding:28px 14px}
+ h2{font-size:1.45rem}
+ .nav{padding-top:6px;padding-bottom:6px}
+ .hero{padding-top:8px;padding-bottom:62px}.horizon{height:84px}
+ h1 img{width:min(300px,86%)}
+ .hero>.tag{font-size:.85rem}
+ .stage{--m:150px;--p:70px;min-height:172px;margin-top:8px}
+ #moon{width:150px}
+ #quote{margin-top:6px;padding:7px 14px;font-size:.9rem}
+ .actions{gap:7px;margin-top:8px}
+ .btn{min-height:36px;padding:4px 13px;font-size:.88rem;border-width:2px}
+ .eps{grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+ .ep .shot{border-radius:16px}.ep .shot::after{width:34px;height:34px;inset:auto 8px 8px auto;font-size:.75rem}
+ .ep h3{font-size:.95rem;margin:8px 0 2px}.ep p{font-size:.78rem;line-height:1.35}
+ .next{grid-column:1/-1;justify-self:center;padding:12px}.next img{height:54px}
+ .cards{gap:8px;margin-top:16px}
+ .card{width:calc((100% - 8px)/2);height:218px}
+ .face{padding:8px;border-radius:16px;border-width:2px}
+ .face h3{font-size:1rem}.face.front>span{font-size:.72rem}
+ .back{font-size:.68rem;line-height:1.22;gap:3px;overflow:auto}.back h3{font-size:.9rem}
+ .stat{grid-template-columns:66px 1fr;gap:4px}.stat i{height:5px}
+ .orbit-wrap{gap:14px;margin-top:14px}
+ .orbit{--r:100px;--s:52px}button.core{width:74px;height:74px}button.core img{width:52px}
+ .moon-info{border-radius:20px}.moon-info img{height:140px}
+ .moon-info div{padding:12px 14px 14px;gap:3px;font-size:.88rem}.moon-info h3{font-size:1.35rem}
+ #quiz .quiz{padding:12px;margin-top:12px;border-radius:20px}#quiz .quiz h3{font-size:1.1rem;margin-bottom:10px}
+ .quiz .opts.grid{gap:6px}.quiz .opts.grid .btn{min-height:40px;font-size:.8rem}
+ .tabs{margin-top:10px}.tabs button{padding:6px 15px;font-size:.9rem}
+ #wallpapers .tip{font-size:.82rem;margin-top:8px}
+ .walls{gap:6px;margin-top:12px}.walls.phone .wall{width:calc((100% - 18px)/4)}.wall{width:calc((100% - 6px)/2);padding:3px}.wall span{font-size:.66rem}
+ .pages{gap:8px;margin-top:14px}.page{width:calc((100% - 24px)/4)}
+ .stickers{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+ .st{gap:2px}.gif{font-size:.66rem;padding:2px 8px}
+ .story{grid-template-columns:1fr;gap:9px;margin-top:14px}
+ .story article{padding:11px 14px;gap:4px;border-radius:18px}
+ .story img{height:74px}.story h3{font-size:1.05rem}.story p{font-size:.9rem;line-height:1.45}
+ section>.madeby{margin-top:12px;font-size:.85rem}
+ .faqs{gap:6px;margin-top:14px}
+ .faqs details{padding:8px 12px;border-radius:14px}
+ .faqs summary{font-size:.88rem;line-height:1.35}.faqs summary::after{font-size:1.1rem}
+ .faqs p,.faqs ol{font-size:.85rem;padding-top:5px}
+ .contact{padding:14px 12px;border-radius:20px;gap:8px;max-width:310px}
+ .contact>img{width:84px}.contact h2{font-size:1.15rem}
+ .contact p{font-size:.82rem;margin-top:6px}.throws{gap:6px;margin-top:9px}
+ .contact .btn{min-height:32px;font-size:.8rem;padding:3px 10px}
+ footer{padding:24px 14px 80px;gap:16px}.ropdi{width:130px}.copy{font-size:.75rem}
+}

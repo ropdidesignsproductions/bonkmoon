@@ -204,9 +204,6 @@ quiz();
 /* keep the floating pill off the hero buttons */
 new IntersectionObserver(([e]) => $(".pill").hidden = e.isIntersecting).observe($(".actions"));
 
-$("#copy").onclick = e => navigator.clipboard.writeText("ropdidesignsproductions@gmail.com")
-  .then(() => e.target.textContent = "Copied", () => e.target.textContent = "Select the address to copy");
-
 /* one "download this?" box for stickers, GIFs and single colouring pages */
 const sheet = $("#sheet");
 function ask(title, preview, files, movie) {
@@ -366,3 +363,11 @@ let slot = nextSlot();
   $("#clock").textContent = `${Math.floor(s / 86400)}d ${p(Math.floor(s / 3600) % 24)}h ${p(Math.floor(s / 60) % 60)}m ${p(s % 60)}s`;
   setTimeout(tick, 1000);
 })();
+
+/* phones: a cocky way back to the top */
+{
+  const up = $("#up"), lines = ["↑ Top, obviously", "↑ Lift me, I'm famous", "↑ Scrolling is for peasants", "↑ Take me back, genius", "↑ Again? Fine."];
+  let n = 0;
+  addEventListener("scroll", () => up.hidden = scrollY < 900, { passive: true });
+  up.onclick = () => { scrollTo(0, 0); up.textContent = lines[++n % lines.length]; };
+}
