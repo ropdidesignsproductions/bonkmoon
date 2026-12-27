@@ -39,7 +39,9 @@ function burst(x, y) {
 }
 const moon = $("#moon"), stage = $(".stage");
 let calmTimer;
+const hit = new Audio("assets/sfx/hic.mp3");   // plays on tap only (browsers block sound on load)
 moon.onclick = e => {
+  hit.currentTime = 0; hit.play().catch(() => {});
   const b = moon.getBoundingClientRect();
   burst(e.clientX || b.x + b.width / 2, e.clientY || b.y + b.height / 2);
   moon.classList.remove("bonked"); void moon.offsetWidth; moon.classList.add("bonked");
