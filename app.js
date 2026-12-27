@@ -9,7 +9,7 @@ $$("[data-social]").forEach(a => Object.assign(a, { href: D[a.dataset.social], t
 /* bonk the moon */
 const SAYS = {
   nubbi: ["Nubbi: *worried squeak*", "Nubbi brought the moon a gift. It is far too big.", "Nubbi: Are you okay? Have a present!"],
-  knotty: ["Knotty: That crater was already there.", "Knotty: According to my upside-down chart, ow.", "Knotty: Technically, you bonked it wrong."],
+  knotty: ["Knotty: That crater was already there.", "Knotty: According to my upside-down chart, ow.", "Knotty: Technically, you tapped it wrong."],
   yank: ["Yank: *slaps Knotty* (unrelated)", "Yank: Again. With feeling.", "Yank: I saw that. I am telling."],
   zibbi: ["Zibbi: Bzzz! Again, again!", "Zibbi: Did it hurt? Was my hair ok?", "Zibbi: *bats eyelashes at the crater*"],
   murkle: ["Murkle: *sips once* ... rude.", "Murkle: My cloud just doubled.", "Murkle: Do. Not."],
@@ -370,7 +370,7 @@ function nextSlot(now = Date.now()) {
     if ([2, 4, 6].includes(new Date(Date.UTC(y, m - 1, d)).getUTCDay()) && t > now) return t;
   }
 }
-const nextCard = el("article", "next", `<img src="assets/img/char-bibbo.webp" alt="" loading="lazy"><h3>Next bonk lands in</h3><p class="clock" id="clock"></p>
+const nextCard = el("article", "next", `<img src="assets/img/char-bibbo.webp" alt="" loading="lazy"><h3>Next episode lands in</h3><p class="clock" id="clock"></p>
   <p>Tuesday, Thursday and Saturday at 11:11 UK.</p><a class="btn solid" href="${D.youtube}" target="_blank" rel="noopener noreferrer">Subscribe so you don't miss it</a>`);
 $("#eps").append(nextCard);
 let slot = nextSlot();
