@@ -298,3 +298,6 @@ button.core[aria-pressed=true]{box-shadow:0 0 30px var(--amber)}
 #sheet video{width:auto;max-width:100%;max-height:46vh;border-radius:12px;height:auto;aspect-ratio:auto}
 #story .side{width:auto;height:auto;max-height:130px;max-width:90px}
 @media (max-width:560px){.wall{width:calc((100% - 10px)/2)}.walls.phone .wall{width:calc((100% - 20px)/3)}#story .side{max-height:80px;max-width:50px}}
+
+/* phones: stack the contact picture above the text */
+@media (max-width:600px){.contact{flex-direction:column;text-align:center;gap:16px}.contact>img{width:150px}.contact .throws{justify-content:center}}
