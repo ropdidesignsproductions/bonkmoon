@@ -41,8 +41,8 @@ h1 img{margin:0 auto;width:min(560px,100%);height:auto}
 .stage{position:relative;width:min(560px,100%);margin:14px auto 0;min-height:264px}
 #moon{display:block;margin:0 auto;border-radius:50%;width:min(230px,58vw);aspect-ratio:1;animation:float 5s ease-in-out infinite;touch-action:manipulation}
 #moon svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 34px #ffb45c99)}
-#moon.bonked svg{animation:bonk .7s ease-out}
-#moon.bonked .eyes{transform:scaleY(.25);transform-origin:444px 603px}
+#moon.boinged svg{animation:boing .7s ease-out}
+#moon.boinged .eyes{transform:scaleY(.25);transform-origin:444px 603px}
 .peek{position:absolute;bottom:30px;width:clamp(72px,18vw,116px);transition:transform .5s var(--spring)}
 .peek.left{left:0}.peek.right{right:0}
 .stage.react .peek.left{transform:translateY(-26px) rotate(-9deg)}
@@ -160,7 +160,7 @@ dialog video{height:min(76vh,680px);aspect-ratio:9/16;max-width:100%;border-radi
 
 @keyframes twinkle{50%{opacity:.35;scale:.7}}
 @keyframes float{50%{translate:0 -14px}}
-@keyframes bonk{0%{transform:scale(1)}14%{transform:scale(1.28,.72)}32%{transform:scale(.82,1.18) rotate(-7deg)}52%{transform:scale(1.1,.91) rotate(5deg)}74%{transform:scale(.96,1.04) rotate(-2deg)}}
+@keyframes boing{0%{transform:scale(1)}14%{transform:scale(1.28,.72)}32%{transform:scale(.82,1.18) rotate(-7deg)}52%{transform:scale(1.1,.91) rotate(5deg)}74%{transform:scale(.96,1.04) rotate(-2deg)}}
 @keyframes orbit{from{transform:rotate(var(--a)) translate(var(--r)) rotate(calc(var(--a)*-1))}to{transform:rotate(calc(var(--a) + 360deg)) translate(var(--r)) rotate(calc(var(--a)*-1 - 360deg))}}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
 
@@ -194,7 +194,6 @@ dialog#menu{max-width:min(900px,94vw);width:100%;padding:64px 18px 18px}
 dialog#menu[open]{display:block}
 .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .tiles a{display:grid;justify-items:center;gap:8px;padding:14px 8px;border-radius:24px;background:var(--plum);border:3px solid var(--c);font:1.15rem var(--disp);text-align:center;transition:transform .35s var(--spring)}
-.tiles a:hover{transform:translateY(-6px) rotate(-3deg)}
 .tiles img{height:84px;width:100%;object-fit:contain}
 @media (max-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}.tiles img{height:60px}}
 
@@ -286,7 +285,7 @@ button.core{width:118px;height:118px;display:grid;place-items:center;background:
 button.core img{width:82px;transition:transform .35s var(--spring)}
 button.core:hover img{transform:scale(1.15) rotate(-8deg)}
 button.core[aria-pressed=true]{box-shadow:0 0 30px var(--amber)}
-.moon-info img[src$="bonkmoon.webp"]{object-fit:contain;padding:14px;background:radial-gradient(circle,#5b3aa0,#1b0b38)}
+.moon-info img[src$="sluggymoon.webp"]{object-fit:contain;padding:14px;background:radial-gradient(circle,#5b3aa0,#1b0b38)}
 @media (max-width:860px){button.core{width:96px;height:96px}button.core img{width:66px}}
 /* the section characters also show (small, by the heading) on laptops and phones */
 @media (max-width:1499px){.side{display:block;width:86px;max-height:110px;object-fit:contain;top:26px}.side.l,.side.r{left:auto;right:max(12px,calc((100% - 1180px)/2))}
@@ -371,9 +370,9 @@ button.core[aria-pressed=true]{box-shadow:0 0 30px var(--amber)}
 .st[hidden]{display:none}
 @media (max-width:560px){.cats{gap:6px;margin-top:10px}.cats button{padding:6px 11px;font-size:.8rem}}
 
-/* Yank sways, winds up, slaps, and looks pleased about it */
-#story>.side{animation:yankslap 4s ease-in-out infinite;transform-origin:50% 92%}
-@keyframes yankslap{0%,100%{transform:rotate(0)}12%{transform:rotate(7deg)}24%{transform:rotate(-6deg)}40%{transform:rotate(-26deg) skewX(10deg)}
+/* Komy sways, winds up, slaps, and looks pleased about it */
+#story>.side{animation:komyslap 4s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes komyslap{0%,100%{transform:rotate(0)}12%{transform:rotate(7deg)}24%{transform:rotate(-6deg)}40%{transform:rotate(-26deg) skewX(10deg)}
   48%{transform:rotate(30deg) skewX(-18deg) scale(1.14,.92)}58%{transform:rotate(-9deg) scale(.97,1.05)}68%{transform:rotate(5deg)}78%{transform:translateY(-10px) scale(1.04)}88%{transform:translateY(0) scale(1.03,.96)}}
 
 /* enquiry form */
@@ -391,3 +390,13 @@ button.core[aria-pressed=true]{box-shadow:0 0 30px var(--amber)}
 #enquiry button:disabled{opacity:.6}
 #enquiry .status{margin:0;font-weight:800;min-height:1.5em}
 @media (max-width:600px){#contact .contact{align-items:center;max-width:420px}#contact .contact>div{width:100%}#enquiry{grid-template-columns:1fr}#enquiry .send{justify-content:center}}
+
+/* colouring box: one button, the pages live in a pop-up */
+.colbox{display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px auto 0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.colbox img{width:min(300px,70vw);height:auto;filter:drop-shadow(0 14px 20px #0006);transition:transform .35s var(--spring)}
+.colbox:hover img,.colbox:focus-visible img{transform:translateY(-8px) rotate(-3deg) scale(1.04)}
+dialog#book{width:min(900px,94vw);max-width:94vw;padding:18px;text-align:center;overflow:auto}
+dialog#book[open]{display:block}
+#book .pages{margin-top:12px}
+#book .page{width:clamp(96px,26vw,150px)}
+#book .page:hover,#book .page:focus-visible{transform:scale(1.08)}
