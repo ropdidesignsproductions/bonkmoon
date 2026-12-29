@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://formspree.io https://script.google.com https://script.googleusercontent.com; form-action 'self' mailto:; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bonkmoon: tiny moons, zero common sense</title>
 <meta name="description" content="Official Bonkmoon site. Wordless 3D slapstick on tiny candy moons: episodes, characters, moons and free wallpapers.">
@@ -192,12 +193,23 @@
       <img src="assets/img/moon-bonkmoon.webp" alt="" loading="lazy">
       <div>
         <h2>Throw a message at the moon</h2>
-        <p>Fan art, ideas, work enquiries or a complaint from a slug. Pick your throw:</p>
-        <div class="throws">
-          <a class="btn solid" href="mailto:ropdidesignsproductions@gmail.com?subject=Hello%20Bonkmoon">Just say hi</a>
-          <a class="btn" href="mailto:ropdidesignsproductions@gmail.com?subject=Bonkmoon%20fan%20art">Show fan art</a>
-          <a class="btn" href="mailto:ropdidesignsproductions@gmail.com?subject=Working%20with%20Bonkmoon">Work with us</a>
-        </div>
+        <p>Fan art, ideas, work or a complaint from a slug. We reply within 48 hours.</p>
+        <form id="enquiry">
+          <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+          <label>Your email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+          <label class="wide">What is it about?<select name="type" required>
+            <option value="" disabled selected>Pick your throw</option>
+            <option data-pal="nubbi">Just saying hi</option>
+            <option data-pal="zibbi">I made fan art</option>
+            <option data-pal="knotty">I have a bonk idea</option>
+            <option data-pal="murkle">Work with us</option>
+            <option data-pal="slugs">Something broke (blame a slug)</option>
+          </select></label>
+          <label class="wide">Message<textarea name="message" rows="4" maxlength="3000" required></textarea></label>
+          <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="wide send"><button class="btn solid">Throw it at the moon</button><img id="pal" src="assets/img/char-bibbo.webp" alt="" width="64" height="64" loading="lazy"></div>
+          <p class="wide status" role="status"></p>
+        </form>
       </div>
     </div>
   </section>

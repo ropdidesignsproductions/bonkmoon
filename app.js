@@ -390,3 +390,36 @@ let slot = nextSlot();
   addEventListener("scroll", () => up.hidden = scrollY < 900, { passive: true });
   up.onclick = () => { scrollTo(0, 0); up.textContent = lines[++n % lines.length]; };
 }
+
+// ---- enquiry form ----
+const FORM_URL = "https://formspree.io/f/xwlbyybb"; // Bonkmoon's own Formspree form. Empty: the visitor's email app opens instead.
+const REPLY_URL = "https://script.google.com/macros/s/AKfycbynXBWnJDCnnukVoZLirQozhFG_-AldNV9hQIfxams1W4bD8uPV46XiShgW68yKjesLQw/exec"; // Apps Script /exec link for the "we have your enquiry" email
+const enquiry = $("#enquiry");
+if (enquiry) {
+  const note = enquiry.querySelector(".status"), button = enquiry.querySelector("button");
+  enquiry.elements.type.onchange = e => $("#pal").src = `assets/img/char-${e.target.selectedOptions[0].dataset.pal}.webp`;
+  enquiry.onsubmit = async e => {
+    e.preventDefault();
+    const d = new FormData(enquiry);
+    if (d.get("_gotcha")) return;
+    if (!FORM_URL) {
+      location.href = `mailto:ropdidesignsproductions@gmail.com?subject=${encodeURIComponent("Bonkmoon: " + d.get("type"))}&body=${encodeURIComponent(d.get("message") + "\n\n" + d.get("name"))}`;
+      return note.textContent = "Your email app should open. Press send there.";
+    }
+    button.disabled = true;
+    note.textContent = "Flying...";
+    try {
+      const r = await fetch(FORM_URL, { method: "POST", body: d, headers: { Accept: "application/json" } });
+      if (!r.ok) throw new Error(r.status);
+      // only after delivery; a failed confirmation must not look like a lost enquiry
+      if (REPLY_URL) fetch(REPLY_URL, { method: "POST", mode: "no-cors", keepalive: true,
+        body: new URLSearchParams(["name", "email", "type", "_gotcha"].map(k => [k, d.get(k)])) }).catch(() => {});
+      enquiry.reset();
+      $("#pal").src = "assets/img/char-bibbo.webp";
+      note.textContent = "Bonk! It landed. We reply within 48 hours.";
+    } catch {
+      note.textContent = "It bounced off the moon. Try again in a minute.";
+    }
+    button.disabled = false;
+  };
+}

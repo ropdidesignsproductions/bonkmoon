@@ -375,3 +375,19 @@ button.core[aria-pressed=true]{box-shadow:0 0 30px var(--amber)}
 #story>.side{animation:yankslap 4s ease-in-out infinite;transform-origin:50% 92%}
 @keyframes yankslap{0%,100%{transform:rotate(0)}12%{transform:rotate(7deg)}24%{transform:rotate(-6deg)}40%{transform:rotate(-26deg) skewX(10deg)}
   48%{transform:rotate(30deg) skewX(-18deg) scale(1.14,.92)}58%{transform:rotate(-9deg) scale(.97,1.05)}68%{transform:rotate(5deg)}78%{transform:translateY(-10px) scale(1.04)}88%{transform:translateY(0) scale(1.03,.96)}}
+
+/* enquiry form */
+#contact .contact{width:100%;max-width:820px;align-items:flex-start}
+#contact .contact>div{flex:1}
+#enquiry{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+#enquiry label{display:grid;gap:4px;font-weight:800;text-align:left;min-width:0}
+#enquiry .wide{grid-column:1/-1}
+#enquiry :is(input,select,textarea){width:100%;font:inherit;font-weight:400;font-size:16px;color:var(--deep);background:#fff;border:2.5px solid var(--deep);border-radius:16px;padding:9px 12px;min-height:46px}
+#enquiry select{border-radius:99px}
+#enquiry textarea{resize:vertical}
+#enquiry .trap{position:absolute;left:-9999px;width:1px}
+#enquiry .send{display:flex;align-items:center;gap:12px}
+#enquiry .send img{width:64px;height:64px;object-fit:contain;rotate:8deg}
+#enquiry button:disabled{opacity:.6}
+#enquiry .status{margin:0;font-weight:800;min-height:1.5em}
+@media (max-width:600px){#contact .contact{align-items:center;max-width:420px}#contact .contact>div{width:100%}#enquiry{grid-template-columns:1fr}#enquiry .send{justify-content:center}}
