@@ -59,13 +59,19 @@ moon.onclick = e => {
 const pad = n => String(n).padStart(2, "0");
 const theater = $("#theater"), video = $("#t-video");
 let current = 0;
-function play(i) {
-  current = (i + D.episodes.length) % D.episodes.length;
-  const e = D.episodes[current];
-  video.poster = `assets/img/ep${pad(e.ep)}.webp`;
-  video.src = `assets/video/ep${pad(e.ep)}.mp4`;
-  $("#t-title").textContent = `Ep. ${e.ep}: ${e.title}`;
-  $("#t-text").textContent = `${e.synopsis} Starring ${e.cast}.`;
+let list = D.episodes;   // what the popup is playing: episodes or shorts
+const shorts = D.shorts || [];
+const file = e => e.ep ? `ep${pad(e.ep)}` : `short-${e.date}`;
+function play(i, from = list) {
+  list = from;
+  current = (i + list.length) % list.length;
+  const e = list[current];
+  video.poster = `assets/img/${file(e)}.webp`;
+  video.src = `assets/video/${file(e)}.mp4`;
+  $("#t-title").textContent = e.ep ? `Ep. ${e.ep}: ${e.title}` : e.title;
+  $("#t-text").textContent = e.ep ? `${e.synopsis} Starring ${e.cast}.` : e.synopsis;
+  $("#t-next").textContent = e.ep ? "Next episode" : "Next story";
+  $("#t-next").hidden = list.length < 2;
   $("#t-yt").href = e.youtube;
   if (!theater.open) theater.showModal();
   video.play().catch(() => {});
@@ -73,9 +79,16 @@ function play(i) {
 [...D.episodes].reverse().forEach(e => {
   const b = el("button", "ep", `<div class="shot"><img src="assets/img/ep${pad(e.ep)}.webp" alt="" loading="lazy" width="480" height="853"></div>
     <h3>Ep. ${e.ep}: ${e.title}</h3><p>${e.synopsis}</p>`);
-  b.onclick = () => play(D.episodes.indexOf(e));
+  b.onclick = () => play(D.episodes.indexOf(e), D.episodes);
   $("#eps").append(b);
 });
+[...shorts].reverse().forEach(e => {
+  const b = el("button", "ep", `<div class="shot"><img src="assets/img/${file(e)}.webp" alt="" loading="lazy" width="480" height="853"></div>
+    <h3>${e.title}</h3><p>${e.synopsis}</p>`);
+  b.onclick = () => play(shorts.indexOf(e), shorts);
+  $("#shortlist").append(b);
+});
+$("#shortsnote").textContent = shorts.length ? "Quick moon mysteries with very silly endings." : $("#shortsnote").textContent;
 $("#t-next").onclick = () => play(current + 1);
 $("#t-close").onclick = () => theater.close();
 theater.onclick = e => { if (e.target === theater) theater.close(); };
@@ -242,12 +255,12 @@ D.stickers.forEach(s => {
     e.preventDefault();
     ask(`Download "${s.word}"?`, `assets/img/st-${s.id}.webp`, [["Yes, the sticker", png], ...(s.gif ? [["Yes, the wobbly GIF", `assets/stickers/${s.id}.gif`]] : [])]);
   };
-  item.dataset.cat = s.id.replace(/-\d+$/, "");
+  item.dataset.cat = /^slug-(1[1-9]|20)$/.test(s.id) ? "gotcha" : s.id.replace(/-\d+$/, "");
   $("#stickergrid").append(item);
 });
 
 /* sticker categories */
-const CATS = { slug: "The Slug-a-boo Box", nubbi: "Nubbi's Big Feelings", knotty: "Knotty Knows Best (Nope)", komy: "Komy's Slap Desk",
+const CATS = { slug: "The Slug-a-boo Box", gotcha: "The Gotcha Drawer", nubbi: "Nubbi's Big Feelings", knotty: "Knotty Knows Best (Nope)", komy: "Komy's Slap Desk",
   starla: "Starla's Buzz Kit", murkle: "Murkle's Do Not Disturb", slugs: "The Slug Committee", bibbo: "Bibbo's Baby Riot" };
 function showCat(cat) {
   $$("#stickercats button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === cat));

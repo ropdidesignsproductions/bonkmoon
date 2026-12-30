@@ -400,3 +400,5 @@ dialog#book[open]{display:block}
 #book .pages{margin-top:12px}
 #book .page{width:clamp(96px,26vw,150px)}
 #book .page:hover,#book .page:focus-visible{transform:scale(1.08)}
+
+#t-next[hidden]{display:none}
